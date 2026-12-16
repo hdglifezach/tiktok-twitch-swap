@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok Live -> Twitch Swap",
+  "version": "1.1.2",
+  "description": "Watch Twitch stream and chat alongside TikTok LIVE chat, with a saved channel selector for names or Twitch links.",
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["*://*.tiktok.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "csp", "enabled": true, "path": "rules.json" }]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.tiktok.com/*"],
+      "js": ["focusfix.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.tiktok.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
